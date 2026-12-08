@@ -86,7 +86,7 @@
 <div class="tela">
   <header class="topo">
     <img class="logo" src="img/logo-arce-branco.png" alt="ARCE">
-    <span class="selo laranja" id="rodada">Sorteio de brindes · 1ª rodada</span>
+    <span class="selo laranja" id="rodada">Sorteio de brindes</span>
     <div class="placar"><b id="qtd-sorteados">0</b> brindes sorteados<br><b id="qtd-disp">100</b> números concorrendo</div>
   </header>
   <main class="palco" id="palco">
@@ -115,8 +115,6 @@
     <span class="dica">Números participando: <b id="qtd-cfg">100</b></span>
   </div>
   <div class="grade" id="grade-cfg"></div>
-  <label for="rodadas">Brindes por rodada (separados por vírgula)</label>
-  <input type="text" id="rodadas" placeholder="5, 5, 5, 5">
   <label for="brindes">Lista de brindes (opcional): um por linha, na ordem em que serão sorteados</label>
   <textarea id="brindes" placeholder="Caixa de som&#10;Cesta de chocolates&#10;Vale-presente"></textarea>
   <div class="linha-btn">
@@ -134,20 +132,13 @@ const FRASES = ["O ano está terminando, mas...","Nem tudo saiu como planejamos,
 const frase = n => FRASES[n - 1] || "";
 const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || null; } catch { return null; } };
 // sorteados: [{n, brinde}] (só os que valeram); ausentes: números sorteados cujo dono não estava
-const st = Object.assign({ fora: [], rodadas: "5, 5, 5, 5", brindes: "", sorteados: [], ausentes: [] }, ler() || {});
+const st = Object.assign({ fora: [], brindes: "", sorteados: [], ausentes: [] }, ler() || {});
 const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch {} };
 const $ = id => document.getElementById(id);
 const dois = n => String(n).padStart(2, "0");
-const ord = n => n + "ª";
 
-const tamanhos = () => (st.rodadas.match(/\d+/g) || ["5"]).map(Number).filter(x => x > 0);
-function posicao(k) {            // k = índice (0-based) do brinde → rodada e posição dentro dela
-  const t = tamanhos(); let acum = 0;
-  for (let r = 0; r < t.length; r++) { if (k < acum + t[r]) return { rodada: r + 1, i: k - acum + 1, de: t[r], ultima: r === t.length - 1 }; acum += t[r]; }
-  return { rodada: t.length + 1, i: k - acum + 1, de: 0, extra: true };
-}
 const nomeBrinde = k => (st.brindes.split(/\n/).map(x => x.trim()).filter(Boolean))[k] || "";
-const rotuloRodada = p => p.extra ? `Brindes extras · ${p.i}º` : (p.ultima && tamanhos().length > 1 ? "Sorteio final" : `Sorteio de brindes · ${ord(p.rodada)} rodada`) + ` · ${p.i} de ${p.de}`;
+const rotulo = k => `Sorteio de brindes · ${k + 1}º brinde`;   // sorteio contínuo
 const mostrar = (titulo, sub, ehFrase) => { $("ganhador").textContent = titulo; $("ganhador").classList.toggle("frase", !!ehFrase); $("brinde").textContent = sub; };
 const disponiveis = () => { const usados = new Set([...st.fora, ...st.ausentes, ...st.sorteados.map(x => x.n)]); return Array.from({ length: TOTAL }, (_, i) => i + 1).filter(n => !usados.has(n)); };
 
@@ -166,11 +157,9 @@ function desenhar() {
   $("qtd-sorteados").textContent = st.sorteados.length;
   $("qtd-disp").textContent = disp.length;
   $("qtd-cfg").textContent = TOTAL - st.fora.length;
-  const prox = posicao(st.sorteados.length);
-  if (!girando) $("rodada").textContent = rotuloRodada(prox);
+  if (!girando) $("rodada").textContent = rotulo(st.sorteados.length);
   $("sortear").disabled = !disp.length || girando;
   $("historico").innerHTML = st.sorteados.length ? "Já sorteados: " + st.sorteados.map(x => `<span class="chip" title="${frase(x.n)}${x.brinde ? " · " + x.brinde : ""}">★ ${dois(x.n)}</span>`).join("") : "";
-  if (document.activeElement !== $("rodadas")) $("rodadas").value = st.rodadas;
   if (document.activeElement !== $("brindes")) $("brindes").value = st.brindes;
 }
 
@@ -179,8 +168,8 @@ function sortear() {
   const disp = disponiveis();
   if (!disp.length || girando || !$("painel").hidden) return;
   girando = true; $("ausente").hidden = true; desenhar();
-  const k = st.sorteados.length, p = posicao(k);
-  $("rodada").textContent = rotuloRodada(p);
+  const k = st.sorteados.length;
+  $("rodada").textContent = rotulo(k);
   const alvo = disp[crypto.getRandomValues(new Uint32Array(1))[0] % disp.length];   // sorteio justo entre os números que concorrem
   pararEfeito();
   mostrar("Sorteando…", nomeBrinde(k) ? "valendo: " + nomeBrinde(k) : ""); $("rotulo").textContent = "Quem será?";
@@ -206,7 +195,7 @@ function revelar(n, k) {
   $("rotulo").textContent = "Número sorteado";
   document.querySelectorAll(".num.foco").forEach(x => x.classList.remove("foco"));
   desenhar();
-  $("rodada").textContent = rotuloRodada(posicao(k));
+  $("rodada").textContent = rotulo(k);
   const el = $("n" + n); if (el) el.classList.add("ganhou");
   mostrar(frase(n), `Número ${dois(n)}: complete a frase!` + (brinde ? ` · leva: ${brinde}` : ""), true);
   $("ausente").hidden = false;
@@ -258,7 +247,6 @@ addEventListener("resize", () => { if (rodando) ajustarFx(); });
 $("sortear").onclick = sortear;
 $("ausente").onclick = ausente;
 $("todos").onclick = () => { st.fora = []; salvar(); desenhar(); };
-$("rodadas").oninput = e => { st.rodadas = e.target.value; salvar(); desenhar(); };
 $("brindes").oninput = e => { st.brindes = e.target.value; salvar(); };
 $("desfazer").onclick = () => { if (st.sorteados.length && confirm("Desfazer o último sorteio (número " + dois(st.sorteados.at(-1).n) + ")?")) { st.sorteados.pop(); salvar(); reiniciar(); } };
 $("zerar-sorteio").onclick = () => { if (confirm("Apagar todos os números já sorteados e começar do zero?")) { st.sorteados = []; st.ausentes = []; salvar(); reiniciar(); } };
