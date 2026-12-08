@@ -25,7 +25,8 @@
   .tela { height: 100vh; display: flex; flex-direction: column; padding: 3.2vh 4vw 2.6vh; }
   .topo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
   .logo { height: 6.4vh; }
-  .placar { justify-self: end; text-align: right; font: italic 2.2vh/1.35 var(--texto); color: var(--dourado2); }
+  .direita { justify-self: end; display: flex; align-items: center; gap: 1.4vw; }
+  .placar { text-align: right; font: italic 2.2vh/1.35 var(--texto); color: var(--dourado2); }
   .placar b { font: 700 3.4vh/1 var(--titulo); font-style: normal; color: var(--branco); }
 
   .palco { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6vh; text-align: center; }
@@ -78,7 +79,7 @@
   .painel textarea { min-height: 16vh; }
   .painel label { display: block; font-weight: 700; margin-top: 2vh; }
   .dica { font-size: 1.7vh; color: var(--apagado); }
-  .engrenagem { position: fixed; right: 14px; bottom: 14px; z-index: 10; border: 0; border-radius: 999px; background: rgba(255,255,255,.1); color: var(--branco); padding: 8px 14px; font-weight: 700; opacity: 0; transition: opacity .3s; }
+  .engrenagem { border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(255,255,255,.08); color: var(--branco); padding: .8vh 1vw; font: 700 1.6vh/1 var(--texto); white-space: nowrap; cursor: pointer; opacity: 0; transition: opacity .3s; }
   body.mexeu .engrenagem { opacity: 1; }
 </style>
 </head>
@@ -87,7 +88,10 @@
   <header class="topo">
     <img class="logo" src="img/logo-arce-branco.png" alt="ARCE">
     <span class="selo laranja" id="rodada">Sorteio de brindes</span>
-    <div class="placar"><b id="qtd-sorteados">0</b> brindes sorteados<br><b id="qtd-disp">100</b> números concorrendo</div>
+    <div class="direita">
+      <div class="placar"><b id="qtd-sorteados">0</b> brindes sorteados<br><b id="qtd-disp">100</b> números concorrendo</div>
+      <button class="engrenagem" id="engrenagem" type="button">⚙ Configurar (H)</button>
+    </div>
   </header>
   <main class="palco" id="palco">
     <p class="rotulo" id="rotulo">Separe o seu número da sorte!</p>
@@ -106,7 +110,6 @@
   </footer>
 </div>
 
-<button class="engrenagem" id="engrenagem" type="button">⚙ Configurar (H)</button>
 <div class="painel" id="painel" hidden>
   <h2>Configurar o sorteio</h2>
   <p>Todos os números de 1 a 100 começam participando. Clique num número para tirá-lo do sorteio (por exemplo, cupons que não foram entregues); clique de novo para devolver. Tudo fica salvo neste navegador.</p>
