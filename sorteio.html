@@ -38,6 +38,7 @@
                      background: conic-gradient(from 0deg, transparent 0 8%, var(--dourado2) 8% 10%, transparent 10% 33%, var(--dourado2) 33% 35%, transparent 35% 58%, var(--dourado2) 58% 60%, transparent 60% 83%, var(--dourado2) 83% 85%, transparent 85%);
                      -webkit-mask: radial-gradient(circle, transparent 62%, #000 63% 66%, transparent 67%); mask: radial-gradient(circle, transparent 62%, #000 63% 66%, transparent 67%); }
   .medalha span { font: 700 17vh/1 var(--titulo); color: var(--dourado); }
+  .medalha span.tres { font-size: 12.5vh; }
   .medalha.girando::before { opacity: 1; animation: gira 1.1s linear infinite; }
   .medalha.girando span { color: var(--dourado2); }
   .medalha.final { background: radial-gradient(circle at 38% 30%, #fff4d6, var(--dourado2) 40%, var(--dourado) 78%, #a8781f);
@@ -60,8 +61,8 @@
   .rodape { display: flex; flex-direction: column; gap: 1.2vh; }
   .historico { display: flex; flex-wrap: wrap; justify-content: center; gap: .6vh .5vw; min-height: 3vh; font-size: 1.8vh; color: var(--apagado); align-items: center; }
   .historico .chip { background: rgba(217,164,58,.18); border: 1px solid var(--dourado); color: var(--dourado2); border-radius: 999px; padding: .3vh .9vw; font-weight: 700; }
-  .grade { display: grid; grid-template-columns: repeat(25, 1fr); gap: .55vh .35vw; }
-  .num { height: 3.3vh; display: grid; place-items: center; border-radius: 999px; font: 700 1.75vh/1 var(--texto);
+  .grade { display: grid; grid-template-columns: repeat(24, 1fr); gap: .55vh .35vw; }
+  .num { height: 2.9vh; display: grid; place-items: center; border-radius: 999px; font: 700 1.6vh/1 var(--texto);
          background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13); color: rgba(255,255,255,.82); transition: background .08s, transform .08s; }
   .num.fora { opacity: .15; border-style: dashed; }
   .num.saiu { background: rgba(217,164,58,.28); border-color: var(--dourado); color: var(--dourado2); }
@@ -89,7 +90,7 @@
     <img class="logo" src="img/logo-arce-branco.png" alt="ARCE">
     <span class="selo laranja" id="rodada">Sorteio de brindes</span>
     <div class="direita">
-      <div class="placar"><b id="qtd-sorteados">0</b> brindes sorteados<br><b id="qtd-disp">100</b> números concorrendo</div>
+      <div class="placar"><b id="qtd-sorteados">0</b> brindes sorteados<br><b id="qtd-disp">120</b> números concorrendo</div>
       <button class="engrenagem" id="engrenagem" type="button">⚙ Configurar (H)</button>
     </div>
   </header>
@@ -112,10 +113,10 @@
 
 <div class="painel" id="painel" hidden>
   <h2>Configurar o sorteio</h2>
-  <p>Todos os números de 1 a 100 começam participando. Clique num número para tirá-lo do sorteio (por exemplo, cupons que não foram entregues); clique de novo para devolver. Tudo fica salvo neste navegador.</p>
+  <p>Todos os números de 1 a 120 começam participando. Clique num número para tirá-lo do sorteio (por exemplo, cupons que não foram entregues); clique de novo para devolver. Tudo fica salvo neste navegador.</p>
   <div class="linha-btn">
     <button class="btn ghost" id="todos" type="button">Todos participam</button>
-    <span class="dica">Números participando: <b id="qtd-cfg">100</b></span>
+    <span class="dica">Números participando: <b id="qtd-cfg">120</b></span>
   </div>
   <div class="grade" id="grade-cfg"></div>
   <label for="brindes">Lista de brindes (opcional): um por linha, na ordem em que serão sorteados</label>
@@ -129,9 +130,9 @@
 </div>
 
 <script>
-const TOTAL = 100, CHAVE = "sorteio-brindes-confrarce-2026";
+const TOTAL = 120, CHAVE = "sorteio-brindes-confrarce-2026";
 // frase de cada número (Guia do apresentador): quem tem o número sorteado completa a frase
-const FRASES = ["O ano está terminando, mas...","Nem tudo saiu como planejamos, mas...","Às vezes, perder o caminho significa...","O maior presente que podemos receber...","Não podemos mudar o que passou, mas...","Um ano de cada vez nos ensina que...","Nem todos os dias foram bons, mas...","O segredo para terminar bem o ano...","Às vezes, precisamos fechar algumas portas...","Que a gente nunca se esqueça de que...","O tempo não volta, por isso...","Mais importante do que chegar longe...","O próximo ano não precisa ser perfeito...","Se existe algo que devemos levar para o novo ano...","A vida fica mais bonita quando...","Cada desafio que enfrentamos juntos...","Um bom time não é aquele que nunca erra...","Tudo o que construímos este ano...","Quando alguém estende a mão...","Celebrar as conquistas é importante, mas...","Ninguém chega longe sozinho...","O cansaço passa, mas...","Um novo ano é como uma página em branco...","Os resultados aparecem nos números, mas...","Às vezes, o melhor que fizemos no ano...","Toda grande conquista...","Um simples “obrigado”...","Os dias difíceis nos mostraram...","Crescer dá trabalho, mas...","Quando cada um faz a sua parte...","Nem sempre temos todas as respostas, mas...","O ano termina, mas...","Antes de pensar nas metas do próximo ano...","Se sobrevivemos a este ano...","Prometemos que no próximo ano...","O ano foi tão intenso que...","Se cada desafio deste ano valesse um prêmio...","A experiência nos ensinou que...","No próximo ano queremos menos problemas e...","Este ano aprendemos que o tal do “rapidinho”...","Aquela reunião que poderia ter sido um e-mail...","Se o café da empresa pudesse falar...","Nossa meta para o próximo ano é simples...","Depois de tantas planilhas este ano...","“Você está no mudo!” foi a frase...","Se cada “só mais um ajuste” valesse um real...","O grupo de WhatsApp do trabalho...","Este ano, a impressora...","Prometemos que em janeiro...","O ar-condicionado do escritório...","Se a segunda-feira tivesse rosto...","A melhor parte da semana...","Que o próximo ano nos encontre unidos...","Que cada um leve daqui hoje...","Que a gente siga junto no próximo ano...","Que nunca nos falte coragem para recomeçar...","Que saibamos reconhecer o valor de cada encontro...","Que o novo ano nos traga muito mais do que conquistas...","No final, não serão os dias que lembraremos...","Que a gente tenha sabedoria para aceitar o que não pode mudar...","Gentileza no dia a dia...","As metas nos dizem onde chegar, mas...","Quem compartilha o que sabe...","Um erro bem aproveitado...","Ouvir com atenção...","Não existe projeto pequeno...","A confiança se constrói devagar, mas...","Quando o dia pesa...","Aprendemos este ano que ser flexível...","Cada pessoa nesta sala...","O que nos une não é só o trabalho...","Pedir ajuda não é fraqueza...","Os pequenos avanços de cada dia...","Mudanças assustam no começo, mas...","Quem trabalha com propósito...","Mais do que colegas de trabalho...","Uma equipe forte se revela...","Reconhecer o esforço do outro...","O futuro não se espera...","Paciência e persistência...","Quando alguém acredita em nós...","Que o próximo ano traga desafios...","O respeito às diferenças...","Encerrar um ciclo com gratidão...","Se o sistema travasse um pouco menos...","A pergunta mais repetida no escritório este ano...","Nossa estratégia para o próximo ano é clara...","Se a gente ganhasse por cada “vamos alinhar”...","Neste ano, o “Ctrl+Z”...","Quem nunca disse “só vou responder esse e-mail”...","A geladeira da copa...","Aquele prazo que era para ontem...","Se as senhas mudassem com menos frequência...","Este ano descobrimos que a palavra “urgente”...","O nosso maior talento coletivo...","Se este ano tivesse um trailer...","No próximo ano, prometemos ler...","A decisão mais difícil de todos os dias foi...","Se cada “no meu computador funcionou” valesse um real...","Depois deste ano, estamos prontos..."];
+const FRASES = ["O ano está terminando, mas...","Nem tudo saiu como planejamos, mas...","Às vezes, perder o caminho significa...","O maior presente que podemos receber...","Não podemos mudar o que passou, mas...","Um ano de cada vez nos ensina que...","Nem todos os dias foram bons, mas...","O segredo para terminar bem o ano...","Às vezes, precisamos fechar algumas portas...","Que a gente nunca se esqueça de que...","O tempo não volta, por isso...","Mais importante do que chegar longe...","O próximo ano não precisa ser perfeito...","Se existe algo que devemos levar para o novo ano...","A vida fica mais bonita quando...","Cada desafio que enfrentamos juntos...","Um bom time não é aquele que nunca erra...","Tudo o que construímos este ano...","Quando alguém estende a mão...","Celebrar as conquistas é importante, mas...","Ninguém chega longe sozinho...","O cansaço passa, mas...","Um novo ano é como uma página em branco...","Os resultados aparecem nos números, mas...","Às vezes, o melhor que fizemos no ano...","Toda grande conquista...","Um simples “obrigado”...","Os dias difíceis nos mostraram...","Crescer dá trabalho, mas...","Quando cada um faz a sua parte...","Nem sempre temos todas as respostas, mas...","O ano termina, mas...","Antes de pensar nas metas do próximo ano...","Se sobrevivemos a este ano...","Prometemos que no próximo ano...","O ano foi tão intenso que...","Se cada desafio deste ano valesse um prêmio...","A experiência nos ensinou que...","No próximo ano queremos menos problemas e...","Este ano aprendemos que o tal do “rapidinho”...","Aquela reunião que poderia ter sido um e-mail...","Se o café da empresa pudesse falar...","Nossa meta para o próximo ano é simples...","Depois de tantas planilhas este ano...","“Você está no mudo!” foi a frase...","Se cada “só mais um ajuste” valesse um real...","O grupo de WhatsApp do trabalho...","Este ano, a impressora...","Prometemos que em janeiro...","O ar-condicionado do escritório...","Se a segunda-feira tivesse rosto...","A melhor parte da semana...","Que o próximo ano nos encontre unidos...","Que cada um leve daqui hoje...","Que a gente siga junto no próximo ano...","Que nunca nos falte coragem para recomeçar...","Que saibamos reconhecer o valor de cada encontro...","Que o novo ano nos traga muito mais do que conquistas...","No final, não serão os dias que lembraremos...","Que a gente tenha sabedoria para aceitar o que não pode mudar...","Gentileza no dia a dia...","As metas nos dizem onde chegar, mas...","Quem compartilha o que sabe...","Um erro bem aproveitado...","Ouvir com atenção...","Não existe projeto pequeno...","A confiança se constrói devagar, mas...","Quando o dia pesa...","Aprendemos este ano que ser flexível...","Cada pessoa nesta sala...","O que nos une não é só o trabalho...","Pedir ajuda não é fraqueza...","Os pequenos avanços de cada dia...","Mudanças assustam no começo, mas...","Quem trabalha com propósito...","Mais do que colegas de trabalho...","Uma equipe forte se revela...","Reconhecer o esforço do outro...","O futuro não se espera...","Paciência e persistência...","Quando alguém acredita em nós...","Que o próximo ano traga desafios...","O respeito às diferenças...","Encerrar um ciclo com gratidão...","Se o sistema travasse um pouco menos...","A pergunta mais repetida no escritório este ano...","Nossa estratégia para o próximo ano é clara...","Se a gente ganhasse por cada “vamos alinhar”...","Neste ano, o “Ctrl+Z”...","Quem nunca disse “só vou responder esse e-mail”...","A geladeira da copa...","Aquele prazo que era para ontem...","Se as senhas mudassem com menos frequência...","Este ano descobrimos que a palavra “urgente”...","O nosso maior talento coletivo...","Se este ano tivesse um trailer...","No próximo ano, prometemos ler...","A decisão mais difícil de todos os dias foi...","Se cada “no meu computador funcionou” valesse um real...","Depois deste ano, estamos prontos...","O que mais aprendi com vocês este ano...","Se este ano fosse uma música...","Daqui a dez anos, vamos lembrar deste ano como...","O melhor conselho que recebi aqui...","Se eu pudesse dar um prêmio para esta equipe...","Quando tudo parecia difícil...","Uma coisa que quero levar para o próximo ano...","O que faz esta equipe especial...","Se a nossa sala tivesse um lema...","O pedido que faço para o próximo ano...","Este ano, o nosso fiscal mais rigoroso foi...","Se o ônibus atrasasse menos...","A frase que mais ouvi no corredor este ano...","Se cada “me manda por e-mail” valesse um real...","O Wi-Fi do escritório este ano...","Nosso plano infalível para janeiro...","Se as reuniões de segunda tivessem trilha sonora...","A desculpa mais criativa do ano foi...","Que no próximo ano a gente tenha menos pressa e...","Para fechar o ano com chave de ouro..."];
 const frase = n => FRASES[n - 1] || "";
 const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || null; } catch { return null; } };
 // sorteados: [{n, brinde}] (só os que valeram); ausentes: números sorteados cujo dono não estava
@@ -139,6 +140,7 @@ const st = Object.assign({ fora: [], brindes: "", sorteados: [], ausentes: [] },
 const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch {} };
 const $ = id => document.getElementById(id);
 const dois = n => String(n).padStart(2, "0");
+const bola = t => { const s = $("bola-num"); s.textContent = t; s.classList.toggle("tres", String(t).length > 2); };
 
 const nomeBrinde = k => (st.brindes.split(/\n/).map(x => x.trim()).filter(Boolean))[k] || "";
 const rotulo = k => `Sorteio de brindes · ${k + 1}º brinde`;   // sorteio contínuo
@@ -186,7 +188,7 @@ function sortear() {
     atual = n;
     document.querySelectorAll(".num.foco").forEach(x => x.classList.remove("foco"));
     const el = $("n" + n); if (el) el.classList.add("foco");
-    $("bola-num").textContent = dois(n);
+    bola(dois(n));
     if (ultimo) setTimeout(() => revelar(alvo, k), 120);
   }, ms));
 }
@@ -253,7 +255,7 @@ $("todos").onclick = () => { st.fora = []; salvar(); desenhar(); };
 $("brindes").oninput = e => { st.brindes = e.target.value; salvar(); };
 $("desfazer").onclick = () => { if (st.sorteados.length && confirm("Desfazer o último sorteio (número " + dois(st.sorteados.at(-1).n) + ")?")) { st.sorteados.pop(); salvar(); reiniciar(); } };
 $("zerar-sorteio").onclick = () => { if (confirm("Apagar todos os números já sorteados e começar do zero?")) { st.sorteados = []; st.ausentes = []; salvar(); reiniciar(); } };
-function reiniciar() { $("bola-num").textContent = "?"; $("bola").className = "medalha"; $("rotulo").textContent = "Separe o seu número da sorte!"; mostrar("Sorteio de brindes", "Confraternização ARCE 2026"); $("ausente").hidden = true; pararEfeito(); desenhar(); }
+function reiniciar() { bola("?"); $("bola").className = "medalha"; $("rotulo").textContent = "Separe o seu número da sorte!"; mostrar("Sorteio de brindes", "Confraternização ARCE 2026"); $("ausente").hidden = true; pararEfeito(); desenhar(); }
 const painel = v => { $("painel").hidden = !v; if (!v) desenhar(); };
 $("fechar").onclick = () => painel(false);
 $("engrenagem").onclick = () => painel(true);
@@ -269,7 +271,7 @@ addEventListener("keyup", e => { if (e.key === " ") e.preventDefault(); });
 let tm; addEventListener("mousemove", () => { document.body.classList.add("mexeu"); clearTimeout(tm); tm = setTimeout(() => document.body.classList.remove("mexeu"), 2500); });
 
 desenhar();
-if (st.sorteados.length) { const u = st.sorteados.at(-1); $("bola-num").textContent = dois(u.n); $("bola").className = "medalha final"; $("rotulo").textContent = "Último número sorteado"; const el = $("n" + u.n); if (el) el.classList.add("ganhou");
+if (st.sorteados.length) { const u = st.sorteados.at(-1); bola(dois(u.n)); $("bola").className = "medalha final"; $("rotulo").textContent = "Último número sorteado"; const el = $("n" + u.n); if (el) el.classList.add("ganhou");
   mostrar(frase(u.n), `Número ${dois(u.n)}: complete a frase!` + (u.brinde ? ` · leva: ${u.brinde}` : ""), true); }
 </script>
 </body>
